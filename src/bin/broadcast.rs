@@ -117,7 +117,7 @@ impl Node<(), Payload, InjectedPayload> for BroadcastNode {
                 }
             },
             Event::Message(input) => {
-                let mut reply = input.into_reply(Some(&mut self.id));
+                let mut reply = input.into_reply(self.node.clone(), Some(&mut self.id));
                 match reply.body.payload {
                     Payload::Gossip { seen } => {
                         self.known

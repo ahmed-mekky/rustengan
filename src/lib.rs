@@ -11,9 +11,9 @@ pub struct Message<Payload> {
 }
 
 impl<Payload> Message<Payload> {
-    pub fn into_reply(self, id: Option<&mut usize>) -> Self {
+    pub fn into_reply(self, src: String, id: Option<&mut usize>) -> Self {
         Self {
-            src: self.dst,
+            src,
             dst: self.src,
             body: Body {
                 id: id.map(|id| {

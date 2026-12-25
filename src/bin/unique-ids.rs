@@ -37,7 +37,7 @@ impl Node<(), Payload> for UniqueNode {
             panic!("got injected event when there's no event injection");
         };
 
-        let mut reply = input.into_reply(Some(&mut self.id));
+        let mut reply = input.into_reply(self.node.clone(), Some(&mut self.id));
         match reply.body.payload {
             Payload::Generate => {
                 let guid = format!("{}-{}", self.node, self.id);
